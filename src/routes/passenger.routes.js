@@ -1,18 +1,21 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
 
-const { Passenger } = require('../models');
-const PassengerRepository = require('../repositories/passenger.repository');
-const PassengerService = require('../services/passenger.service');
-const PassengerController = require('../controllers/passenger.controller');
+const { Passenger } = require("../models");
+const PassengerRepository = require("../repositories/passenger.repository");
+const PassengerService = require("../services/passenger.service");
+const PassengerController = require("../controllers/passenger.controller");
 
-// DI
+// Dependency Injection
 const passengerRepository = new PassengerRepository(Passenger);
 const passengerService = new PassengerService(passengerRepository);
-const passengerController = new PassengerController(passengerService);  
+const passengerController = new PassengerController(passengerService);
 
-// Routes (clean REST naming)
-router.post('/', passengerController.create);
-router.get('/', passengerController.getAll);
-router.put('/:id', passengerController.update);
-router.delete('/:id', passengerController.delete);
+// Routes
+router.post("/", passengerController.createPassenger);
+router.get("/", passengerController.getAllPassengers);
+router.get("/:id", passengerController.getPassenger);
+router.put("/:id", passengerController.updatePassenger);
+router.delete("/:id", passengerController.deletePassenger);
+
+module.exports = router;

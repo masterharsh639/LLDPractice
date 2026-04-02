@@ -1,23 +1,28 @@
 class PassengerService {
-    constructor(passengerRepository) {
-        this.passengerRepository = passengerRepository;
-    }
+  constructor(passengerRepository) {
+    this.passengerRepository = passengerRepository;
+  }
 
-    async createPassenger(passengerData) {
-        return await this.passengerRepository.create(passengerData);
-    }
+  async createPassenger(data) {
+    return this.passengerRepository.createPassenger(data);
+  }
 
-    async getPassengerById(passengerId) {
-        return await this.passengerRepository.findById(passengerId);
-    }
+  async getPassengerById(id) {
+    return this.passengerRepository.getPassengerById(id);
+  }
 
-    async updatePassenger(passengerId, updateData) {
-        return await this.passengerRepository.update(passengerId, updateData);
-    }
+  async getAllPassengers(query) {
+    return this.passengerRepository.getAllPassengers(query);
+  }
 
-    async deletePassenger(passengerId) {
-        return await this.passengerRepository.delete(passengerId);
-    }
+  async updatePassenger(id, data) {
+    return this.passengerRepository.updatePassenger(id, data);
+  }
+
+  async deletePassenger(id) {
+    return this.passengerRepository.deletePassenger(id);
+  }
 }
 
 module.exports = PassengerService;
+``
