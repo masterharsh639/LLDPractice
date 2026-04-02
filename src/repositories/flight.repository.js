@@ -1,6 +1,5 @@
 class FlightRepository {
     constructor(FlightModel) {
-        console.log("Flight model in repository", FlightModel);
         this.Flight = FlightModel;
     }
 

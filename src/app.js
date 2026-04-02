@@ -8,7 +8,7 @@ const airplaneRoutes = require("./routes/airplane.routes");
 const authRoutes = require("./routes/auth.routes");
 const passengerRoutes = require("./routes/passenger.routes");
 const bookingRoutes = require("./routes/booking.routes");
-
+const otpRoutes = require("./routes/otp.routes");
 const app = express();
 app.use(express.json());
 
@@ -18,12 +18,12 @@ app.use("/api/airplanes", airplaneRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/passengers", passengerRoutes);
 app.use("/api/bookings", bookingRoutes);
+app.use("/api/otp", otpRoutes);
 
 (async () => {
   try {
     await sequelize.authenticate();
     await sequelize.sync({ force: true });
-    console.log("DB synced");
   } catch (err) {
     console.error(err);
   }

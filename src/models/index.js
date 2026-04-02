@@ -40,7 +40,7 @@ const Airplane = require("./airplane.model")(sequelize, Sequelize.DataTypes);
 const Passenger = require("./passenger.model")(sequelize, Sequelize.DataTypes);
 const Booking = require("./booking.model")(sequelize, Sequelize.DataTypes);
 const User = require("./user.model")(sequelize, Sequelize.DataTypes);
-
+const OTP = require("./otp.model")(sequelize, Sequelize.DataTypes);
 // ---------------- Associations ----------------
 
 // Airport ↔ Flight
@@ -71,5 +71,6 @@ module.exports = {
   Airplane,
   Passenger,
   Booking,
-  User
+  User,
+  OTP
 };

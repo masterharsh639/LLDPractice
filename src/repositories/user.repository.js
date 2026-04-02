@@ -10,8 +10,6 @@ class UserRepository {
 
 
     async findByEmail(email) {
-        console.log("findbyemailId", email);
-
         return this.User.findOne({ where: { email } });
     }
 }
